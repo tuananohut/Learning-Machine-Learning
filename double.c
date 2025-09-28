@@ -4,10 +4,26 @@
 
 float train[][2] = {
   {0, 0},
-  {1, 2},
+  {1, 1},
   {2, 4},
-  {3, 6},
-  {4, 8},
+  {3, 9},
+  {4, 16},
+  {5, 25},
+  {6, 36},
+  {7, 49},
+  {8, 64},
+  {9, 81},
+  {10, 100},
+  {11, 121},
+  {12, 144},
+  {13, 169},
+  {14, 196},
+  {15, 225},
+  {16, 256},
+  {17, 289},
+  {18, 324},
+  {19, 361},
+  {20, 400},
 };
 #define train_count sizeof(train)/sizeof(train[0])
 
@@ -26,7 +42,7 @@ float cost(float w, float b)
   for (size_t i = 0; i < train_count; ++i)
     {
       float x = train[i][0];
-      float y = x*w + b;
+      float y = x*x*w + b;
       float d = y - train[i][1]; 
       result += d*d;
     }
