@@ -19,3 +19,7 @@ Terms:
 [Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function)
 
 [ReLU](https://en.wikipedia.org/wiki/Rectified_linear_unit)
+
+[Perceptron](https://en.wikipedia.org/wiki/Perceptron)
+
+[Why Single-Layer Perceptrons Fail? XOR-Gate](https://www.geeksforgeeks.org/artificial-intelligence/how-neural-networks-solve-the-xor-problem/#why-singlelayer-perceptrons-fail)
