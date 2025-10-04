@@ -1,6 +1,6 @@
 # Learning Machine Learning
 
-Learning machine learning in C.
+Learning machine learning in C. This is not for production!
 
 https://youtube.com/playlist?list=PLpM-Dvs8t0VZPZKggcql-MmjaBdZKeDMw&feature=shared
 

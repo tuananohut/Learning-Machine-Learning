@@ -8,15 +8,33 @@ float sigmoidf(float x)
   return 1.f / (1.f  + expf(-x));
 }
 
+typedef float sample[3]; 
+
 // OR-gate
-float or_train[][3] = {
+sample or_train[] = {
   {0, 0, 0},
   {1, 0, 1},
   {0, 1, 1},
   {1, 1, 1},
 };
 
+// AND-gate
+sample and_train[] = {
+  {0, 0, 0},
+  {1, 0, 0},
+  {0, 1, 0},
+  {1, 1, 1},
+};
 
+// NAND-gate
+sample nand_train[] = {
+  {0, 0, 1},
+  {1, 0, 1},
+  {0, 1, 1},
+  {1, 1, 0},
+};
+
+sample *train = nand_train; 
 #define train_count 4
 
 float rand_float(void)
@@ -50,6 +68,8 @@ int main2(void)
 	  printf("%zu ^ %zu = %zu\n", x, y, (x|y) & (~(x&y)));
 	}
     }
+  
+  return 0;
 }
 
 int main(void)
@@ -65,7 +85,7 @@ int main(void)
   for (size_t i = 0; i < 100 *1000; ++i)
     {
       float c = cost(w1, w2, b);
-      printf("w1 = %f, w2 = %f, b = %f, c = %f\n", w1, w2, b, c);
+      // printf("w1 = %f, w2 = %f, b = %f, c = %f\n", w1, w2, b, c);
       float dw1 = (cost(w1 + eps, w2, b) - c)/eps; 
       float dw2 = (cost(w1, w2 + eps, b) - c)/eps;
       float db  = (cost(w1, w2, b + eps) - c)/eps; 
@@ -73,7 +93,7 @@ int main(void)
       w2 -= rate*dw2;
       b  -= rate*db; 
     }
-  printf("w1 = %f, w2 = %f, b = %f, c = %f\n", w1, w2, b, cost(w1, w2, b));
+  // printf("w1 = %f, w2 = %f, b = %f, c = %f\n", w1, w2, b, cost(w1, w2, b));
 
   for (size_t i = 0; i < 2; ++i)
     {
