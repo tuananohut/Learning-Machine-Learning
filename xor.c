@@ -31,6 +31,38 @@ sample xor_train[] = {
   {1, 1, 0},
 };
 
+// OR-gate
+sample or_train[] = {
+  {0, 0, 0},
+  {1, 0, 1},
+  {0, 1, 1},
+  {1, 1, 1},
+};
+
+// NOR-gate
+sample nor_train[] = {
+  {0, 0, 1},
+  {1, 0, 0},
+  {0, 1, 0},
+  {1, 1, 0},
+};
+
+// AND-gate
+sample and_train[] = {
+  {0, 0, 0},
+  {1, 0, 0},
+  {0, 1, 0},
+  {1, 1, 1},
+};
+
+// NAND-gate
+sample nand_train[] = {
+  {0, 0, 1},
+  {1, 0, 1},
+  {0, 1, 1},
+  {1, 1, 0},
+};
+
 float forward(Xor m, float x1, float x2)
 {
   float a = sigmoidf(m.or_w1*x1 + m.or_w2*x2 + m.or_b);
@@ -89,7 +121,7 @@ void print_xor(Xor m)
   printf("and_b = %f\n", m.and_b);
 } 
 
-Xor finite_diff(Xor m)
+Xor finite_diff(Xor m, float eps)
 {
   Xor g; 
   float c = cost(m);
@@ -143,9 +175,75 @@ Xor finite_diff(Xor m)
   return g; 
 }
 
+Xor learn(Xor m, Xor g, float rate)
+{
+  m.or_w1   -= rate * g.or_w1  ;
+  m.or_w2   -= rate * g.or_w2  ;
+  m.or_b    -= rate * g.or_b   ;
+  m.nand_w1 -= rate * g.nand_w1;
+  m.nand_w2 -= rate * g.nand_w2;
+  m.nand_b  -= rate * g.nand_b ;
+  m.and_w1  -= rate * g.and_w1 ;
+  m.and_w2  -= rate * g.and_w2 ;
+  m.and_b   -= rate * g.and_b  ;
+
+  return m; 
+}
+
 int main(void)
 {
+  srand(time(0));
   Xor m = rand_xor();
+
+  float eps = 1e-1; 
+  float rate = 1e-1; 
+
+  for (size_t i = 0; i < 100*1000; ++i)
+    {
+      Xor g = finite_diff(m, eps);
+      m = learn(m, g, rate); 
+      // printf("cost = %f\n", cost(m));
+    }
   printf("cost = %f\n", cost(m));
+
+  printf("------------------------------------------------------\n");
+  for (size_t i = 0; i < 2; ++i)
+    {
+      for (size_t j = 0; j < 2; ++j)
+	{
+	  printf("%zu ^ %zu = %f\n", i, j, forward(m, i, j));
+	}
+    }
+
+  printf("------------------------------------------------------\n");
+  printf("\"OR\" neuron:\n");
+  for (size_t i = 0; i < 2; ++i)
+    {
+      for (size_t j = 0; j < 2; ++j)
+	{
+	  printf("%zu | %zu = %f\n", i, j, sigmoidf(m.or_w1*i + m.or_w2*j + m.or_b));
+	}
+    }
+
+  printf("------------------------------------------------------\n");
+  printf("\"NAND\" neuron:\n");
+  for (size_t i = 0; i < 2; ++i)
+    {
+      for (size_t j = 0; j < 2; ++j)
+	{
+	  printf("~(%zu & %zu) = %f\n", i, j, sigmoidf(m.nand_w1*i + m.nand_w2*j + m.nand_b));
+	}
+    }
+
+  printf("------------------------------------------------------\n");
+  printf("\"AND\" neuron:\n");
+  for (size_t i = 0; i < 2; ++i)
+    {
+      for (size_t j = 0; j < 2; ++j)
+	{
+	  printf("%zu & %zu = %f\n", i, j, sigmoidf(m.and_w1*i + m.and_w2*j + m.and_b));
+	}
+    }
+
   return 0;
 }

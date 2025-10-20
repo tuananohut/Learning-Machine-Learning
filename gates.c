@@ -34,7 +34,14 @@ sample nand_train[] = {
   {1, 1, 0},
 };
 
-sample *train = nand_train; 
+sample xor_train[] = {
+  {0, 0, 0},
+  {1, 0, 1},
+  {0, 1, 1},
+  {1, 1, 0},
+};
+
+sample *train = xor_train; 
 #define train_count 4
 
 float rand_float(void)
